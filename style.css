@@ -34,7 +34,7 @@ em{display:block;color:#ffca63}
 nav{display:flex;gap:12px;overflow:auto;scrollbar-width:none;padding:30px 0 8px}
 nav button{height:52px;flex:1 0 auto;padding:0 17px 0 8px;font-size:16px;color:#30372c}
 nav button:first-child{padding:0 23px}
-.photo{display:block;width:35px;aspect-ratio:1;flex:none;border-radius:50%;background:url(assets/dishes.webp) var(--x) var(--y)/400% 400%}
+.photo{display:block;width:35px;aspect-ratio:1;flex:none;border-radius:50%;object-fit:cover}
 .heading{gap:14px;margin:24px 0 20px}
 h2{font:bold 36px/1.2 Play,serif;letter-spacing:-1px;color:var(--green)}
 #results{color:#71756c;font-size:15px;margin-top:7px}
@@ -127,4 +127,21 @@ dialog{padding:15px}
 .controls button{width:25px}
 }
 
-.photo.placeholder{background:#164b36 url(assets/thali.webp) 95% center/cover no-repeat}
+
+nav{position:sticky;top:0;z-index:2;background:#fcfaf4;padding-block:14px}
+header{position:sticky;top:0;background:#fcfaf4;z-index:3}
+nav{top:96px}
+.hero{margin-bottom:12px}
+.heading{margin-top:10px}
+@media(max-width:800px){
+ header{position:static}
+ nav{top:0}
+ #bag.has-items{position:fixed;right:16px;bottom:18px;z-index:5;box-shadow:0 3px 15px #0003;height:46px;padding:0 14px}
+ #bag.has-items span:nth-child(2){position:static;clip-path:none}
+ footer{padding-bottom:85px}
+ .hero{margin-bottom:4px}
+}
+@media(max-width:600px){
+ .heading{margin-top:0}
+ .info p{margin-top:5px}
+}

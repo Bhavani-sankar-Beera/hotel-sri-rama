@@ -9,7 +9,7 @@ const icons = {
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">${icons[name]}</svg>`
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 
-const key = 'sri-rama.menu.v1'
+const key = 'sri-rama.menu.v2'
 let state
 try { state = JSON.parse(localStorage.getItem(key)) } catch {}
 const favorites = new Set(menu.filter(d=>Array.isArray(state?.favorites) && state.favorites.includes(d.id)).map(d=>d.id))
@@ -25,16 +25,11 @@ function save(){
 }
 
 let category='All', onlyVeg=false, saved=false
-const imageById = new Map(menu.map(d=>[d.id,d.image]))
-function photo(dishId){
-  const id=imageById.get(dishId)
-  if(!Number.isInteger(id) || id<0 || id>15) return '<span class="photo placeholder"></span>'
-  return `<span class="photo" style="--x:${id%4*100/3}%;--y:${Math.floor(id/4)*100/3}%"></span>`
+function photo(id){
+  return `<img class="photo" loading="lazy" alt="" src="assets/food/${id}.webp">`
 }
-const preferred = ['Tiffins','Meals','Biryani','Starters','Curries','Drinks','Desserts']
-const categories = new Set([...preferred,...menu.map(d=>d.category)])
+const categories = new Set(menu.map(d=>d.category))
 for(const name of ['All',...categories]){
-  if(name!=='All' && !menu.some(d=>d.category===name)) continue
   const button = document.createElement('button')
   button.innerHTML=(name==='All'?icon('all'):photo(menu.find(d=>d.category===name).id))+name
   button.onclick=()=>{
@@ -43,6 +38,9 @@ for(const name of ['All',...categories]){
     $('#query').value=''
     render()
     button.scrollIntoView({block:'nearest',inline:'nearest'})
+    if ($('.heading').getBoundingClientRect().top < $('nav').getBoundingClientRect().bottom) {
+      window.scrollBy(0, $('.heading').getBoundingClientRect().top - $('nav').getBoundingClientRect().bottom)
+    }
   }
   $('nav').append(button)
 }
@@ -53,7 +51,7 @@ function controls({id,name}){
 function render(){
   const q=$('#query').value.trim().toLowerCase()
   const dishes=menu.filter(d=>(!saved||favorites.has(d.id)) && (!onlyVeg||d.veg) &&
-    (category==='All'||category===d.category) && (d.name+' '+d.category+' '+d.description).toLowerCase().includes(q))
+    (category==='All'||category===d.category) && (d.name+' '+d.category).toLowerCase().includes(q))
   $('h2').textContent=saved?'Favorites':q?'Search results':category==='All'?'Our Menu':category
   $('#results').textContent=dishes.length+(dishes.length===1?' dish':' dishes')
   $('#saved').setAttribute('aria-pressed',saved)
@@ -64,11 +62,12 @@ function render(){
       <button class="heart" data-action="favorite" aria-label="Favorite ${d.name}" aria-pressed="${favorites.has(d.id)}">${icon('heart')}</button>
     </div>
     <div class="info"><h3><i class="${d.veg?'green':'red'}" role="img" aria-label="${d.veg?'Vegetarian':'Non-vegetarian'}"></i>${d.name}</h3>
-    <p>${d.description}</p><div class="price">₹${d.price}${controls(d)}</div></div>
+    <p>${d.veg?'Veg':'Non-veg'} · ${d.category}</p><div class="price">₹${d.price}${controls(d)}</div></div>
   </article>`).join('') || `<div class="empty">${saved&&!favorites.size?'Tap a heart to save a dish.':'No dishes match your filters.'}<br><button id="reset">See all dishes</button></div>`
   updateOrder()
 }
 function updateOrder(){
+  $('#bag').classList.toggle('has-items',cart.size>0)
   $('#count').textContent=[...cart.values()].reduce((a,b)=>a+b,0)
   let total=0
   $('#lines').innerHTML=menu.filter(d=>cart.has(d.id)).map(d=>{
