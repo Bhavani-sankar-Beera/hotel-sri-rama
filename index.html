@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcfaf4">
+<title>Hotel Sri Rama | Andhra Menu</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="menu.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg width="54" height="54" viewBox="0 0 60 60" fill="none" stroke="#b75721" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+<path d="M30 46Q9 30 30 6Q51 30 30 46Z" fill="#ffd37b"/>
+<path d="M30 46Q12 46 9 17Q28 22 30 46M30 46Q48 46 51 17Q32 22 30 46" fill="#fff1cd"/>
+<path d="M30 46Q9 52 2 30Q17 30 30 46M30 46Q51 52 58 30Q43 30 30 46" fill="#ec923a"/>
+<path d="M10 54Q30 43 50 54" stroke="#164c39"/><circle cx="30" cy="54" r="2" fill="#b75721"/>
+</svg>
+<div>Hotel Sri Rama<small>ANDHRA KITCHEN</small></div></div>
+<label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="Search for a dish..." aria-label="Search dishes"></label>
+<button id="saved" aria-label="Favorites" aria-pressed="false" data-icon="heart"></button>
+<button id="bag"><span data-icon="bag"></span><span>My order</span><b id="count">0</b></button>
+</header>
+<main>
+<section class="hero">
+<div class="welcome">నమస్కారం</div>
+<h1>Flavours of <em>Andhra</em></h1>
+<p>Traditional Telugu recipes, served with love.</p>
+</section>
+<nav aria-label="Food categories"></nav>
+<section class="heading"><h2>Our Menu</h2><span id="results" aria-live="polite"></span>
+<button id="veg" role="switch" aria-checked="false">Veg only <i></i></button></section>
+<div id="grid"></div>
+<footer>Sample menu · Illustrative photos and prices</footer>
+</main>
+<dialog aria-labelledby="orderTitle"><div class="heading"><h2 id="orderTitle">My order</h2><button id="close" aria-label="Close order" data-icon="close"></button></div>
+<div id="lines"></div></dialog>
+</body></html>
