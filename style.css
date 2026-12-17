@@ -155,11 +155,25 @@ footer a{display:inline-flex;align-items:center;gap:12px;color:#ffce77;border:1p
 footer a span{font-size:20px}
 footer a:hover,footer a:focus-visible{background:#ffce77;color:#103e2f}
 .fine-print,#storage-status{grid-column:1/-1}
-.fine-print{display:flex;justify-content:space-between;border-top:1px solid #ffffff35;padding-top:20px;font-size:13px;color:#d5e2d8}
+.fine-print{display:flex;justify-content:center;border-top:1px solid #ffffff35;padding-top:20px;font-size:13px;color:#d5e2d8}
 #storage-status:empty{display:none}
 @media(max-width:800px){
  footer{margin-top:26px}
  .footer-inner{grid-template-columns:1fr;text-align:center;justify-items:center;gap:20px;padding:28px 0}
  .fine-print{width:100%;flex-direction:column;gap:6px}
  body:has(#bag.has-items) footer{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+}
+
+dialog[open]{display:flex;flex-direction:column;max-height:90dvh}
+dialog .heading,.line .controls{flex-shrink:0}
+#lines{overflow-y:auto;overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+.price{flex-wrap:wrap;gap:4px}
+.controls button:disabled{opacity:.45;cursor:default}
+@media(max-width:600px){
+ .heading{flex-wrap:wrap}
+ #veg,#results{white-space:nowrap}
+ .line{gap:8px}
+ .line .controls button{width:35px;height:40px}
+ .price .controls{margin-left:auto}
 }

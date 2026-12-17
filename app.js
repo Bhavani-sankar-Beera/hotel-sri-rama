@@ -49,10 +49,10 @@ function controls({id,name}){
   return `<div class="controls" data-id="${id}">${n?`<button data-action="minus" aria-label="Remove one ${name}">−</button>${n}`:''}<button data-action="plus" aria-label="Add ${name}" ${n===99?'disabled':''}>${n?'+':'Add <span>+</span>'}</button></div>`
 }
 function render(){
-  const q=$('#query').value.trim().toLowerCase()
+  const q=$('#query').value.trim().toLowerCase().split(/\s+/)
   const dishes=menu.filter(d=>(!saved||favorites.has(d.id)) && (!onlyVeg||d.veg) &&
-    (category==='All'||category===d.category) && (d.name+' '+d.category).toLowerCase().includes(q))
-  $('h2').textContent=saved?'Favorites':q?'Search results':category==='All'?'Our Menu':category
+    (category==='All'||category===d.category) && q.every(word=>(d.name+' '+d.category).toLowerCase().includes(word)))
+  $('h2').textContent=saved?'Favorites':q[0]?'Search results':category==='All'?'Our Menu':category
   $('#results').textContent=dishes.length+(dishes.length===1?' dish':' dishes')
   $('#saved').setAttribute('aria-pressed',saved)
   $('#veg').setAttribute('aria-checked',onlyVeg)
@@ -74,13 +74,19 @@ function updateOrder(){
     const amount=d.price*cart.get(d.id)
     total+=amount
     return `<div class="line">${photo(d.id)}<div>${d.name}<br>₹${amount}</div>${controls(d)}</div>`
-  }).join('')+(total?`<div class="total">Total <strong>₹${total}</strong></div><p>Show this list to your server to order. Nothing is sent online.</p><button id="clear">Clear order</button>`:'<p>Your order is empty.</p><button id="browse">Explore menu</button>')
+  }).join('')+(total?`<div class="total">Total <strong>₹${total}</strong></div><p>Show this list to your server to place your order.</p><button id="clear">Clear order</button>`:'<p>Your order is empty.</p><button id="browse">Explore menu</button>')
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b) return
   if(b.id==='reset'){onlyVeg=false;$('nav button').click()}
-  if(b.id==='browse'||b.id==='close') $('dialog').close()
+  if(b.id==='close') $('dialog').close()
+  if(b.id==='browse'){
+    $('dialog').close()
+    onlyVeg=false
+    $('nav button').click()
+    window.scrollTo(0,0)
+  }
   if(b.id==='clear' && confirm('Remove all dishes from your order?')){cart.clear();save();render()}
   const action=b.dataset.action
   if(!action) return
@@ -105,8 +111,17 @@ document.addEventListener('click',e=>{
   }
   save()
 })
-$('#bag').onclick=()=>$('dialog').showModal()
-$('#saved').onclick=()=>{saved=!saved;category='All';$('#query').value='';render()}
-$('#query').oninput=()=>{category='All';saved=false;render()}
+$('#bag').onclick=()=>{
+  $('dialog').showModal()
+  $('#lines').scrollTop=0
+}
+function showResults(){
+  render()
+  $('nav').scrollLeft=0
+  const offset=$('.heading').getBoundingClientRect().top-$('nav').getBoundingClientRect().bottom
+  if(offset<0) window.scrollBy(0,offset)
+}
+$('#saved').onclick=()=>{saved=!saved;category='All';$('#query').value='';showResults()}
+$('#query').oninput=()=>{category='All';saved=false;showResults()}
 $('#veg').onclick=()=>{onlyVeg=!onlyVeg;render()}
 render()

@@ -1,8 +1,8 @@
 // Stable dish ID, name and price in INR. IDs also locate the illustrations.
-const menu = []
+const dishes = []
 function addDishes(category, veg, rows) {
   for (const [id, name, price] of rows) {
-    menu.push({id, name, price, category, veg})
+    dishes.push({id, name, price, category, veg})
   }
 }
 
@@ -116,3 +116,18 @@ addDishes('Flavoured Rice', false, [
   [92, 'Mixed Non-Veg Fried Rice', 299],
   [93, 'Egg Schezwan Rice', 179]
 ])
+
+// Refresh stale or edited data before it can reach the menu or order totals.
+function loadCatalog(source) {
+  const catalogKey = 'sri-rama.catalog.v1'
+  try {
+    const current = JSON.stringify(source)
+    const stored = localStorage.getItem(catalogKey)
+    if (stored === current) return JSON.parse(stored)
+    localStorage.setItem(catalogKey, current)
+  } catch {
+    // Browsers can block storage or run out of space.
+  }
+  return source
+}
+const menu = loadCatalog(dishes)
