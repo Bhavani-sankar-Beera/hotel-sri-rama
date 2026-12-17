@@ -21,7 +21,7 @@ for(const {id} of menu){
 function save(){
   try {
     localStorage.setItem(key, JSON.stringify({favorites:[...favorites],cart:Object.fromEntries(cart)}))
-  } catch { $('footer').textContent='Storage unavailable. Your selections will reset on reload.' }
+  } catch { $('#storage-status').textContent='Storage unavailable. Your selections will reset on reload.' }
 }
 
 let category='All', onlyVeg=false, saved=false

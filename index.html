@@ -9,7 +9,7 @@
 <script defer src="menu.js"></script>
 <script defer src="app.js"></script>
 </head>
-<body>
+<body id="top">
 <header>
 <div class="brand">
 <svg width="54" height="54" viewBox="0 0 60 60" fill="none" stroke="#b75721" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
@@ -33,8 +33,22 @@
 <section class="heading"><h2>Our Menu</h2><span id="results" aria-live="polite"></span>
 <button id="veg" role="switch" aria-checked="false">Veg only <i></i></button></section>
 <div id="grid"></div>
-<footer>Prices in INR · Images are illustrative</footer>
 </main>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>Hotel Sri Rama</strong>
+      <p lang="te">ధన్యవాదాలు · మళ్లీ రండి</p>
+    </div>
+    <p>Ready to order? Open <b>My order</b> and show your list to your server.</p>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    <div class="fine-print">
+      <span>© Hotel Sri Rama</span>
+      <span>Prices in INR · Images are illustrative</span>
+    </div>
+    <p id="storage-status" role="status"></p>
+  </div>
+</footer>
 <dialog aria-labelledby="orderTitle"><div class="heading"><h2 id="orderTitle">My order</h2><button id="close" aria-label="Close order" data-icon="close"></button></div>
 <div id="lines"></div></dialog>
 </body></html>
