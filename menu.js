@@ -1,4 +1,4 @@
-// The id is also the position in the 4 × 4 dish photo sheet.
+// Fields: stable ID, name, rupee price, category, vegetarian, description, optional photo index (0–15).
 const menu = [
   [0,'Andhra Veg Thali',150,'Meals',true,'Steamed rice, pappu, seasonal curries, rasam, curd and papad.'],
   [1,'Chicken Dum Biryani',250,'Biryani',false,'Fragrant basmati rice slow-cooked with spiced chicken and mint.'],
@@ -16,4 +16,4 @@ const menu = [
   [13,'Lemon Rice',80,'Meals',true,'Turmeric rice with fresh lemon, roasted peanuts and mustard seeds.'],
   [14,'Mango Lassi',75,'Drinks',true,'Chilled yogurt blended with sweet mango.'],
   [15,'Gulab Jamun',60,'Desserts',true,'Soft milk dumplings soaked in cardamom syrup.']
-].map(([id,name,price,category,veg,description])=>({id,name,price,category,veg,description}))
+].map(([id,name,price,category,veg,description,image=id])=>({id,name,price,category,veg,description,image}))

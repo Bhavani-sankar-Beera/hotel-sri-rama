@@ -126,3 +126,5 @@ dialog{padding:15px}
 #results{display:none}
 .controls button{width:25px}
 }
+
+.photo.placeholder{background:#164b36 url(assets/thali.webp) 95% center/cover no-repeat}

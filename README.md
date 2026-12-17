@@ -4,7 +4,7 @@ Mobile-first digital Andhra menu. Serve this directory with `python3 -m http.ser
 
 ## Sample content
 
-The 16 dishes, prices in INR, dietary labels and descriptions in [menu.js](menu.js) are examples. Confirm all details with the restaurant before customer use. The food images are AI-generated illustrations. IDs 0–15 correspond to the four rows of assets/dishes.webp in reading order. Keep IDs stable for saved orders. Change the storage key when replacing the catalog with unrelated items. The category buttons in [app.js](app.js) each expect a matching dish. Fonts are bundled under the included OFL licenses.
+The 16 dishes, prices in INR, dietary labels and descriptions in [menu.js](menu.js) are examples. Confirm all details with the restaurant before customer use. The food images are AI-generated illustrations. IDs 0–15 correspond to the four rows of assets/dishes.webp in reading order. Keep IDs stable for saved orders. Change the storage key when replacing the catalog with unrelated items. Category buttons follow the catalog automatically. New IDs above 15 use the general thali image unless an optional seventh field specifies a photo index from 0 to 15. Fonts are bundled under the included OFL licenses.
 
 ## Authentication and request flow
 

@@ -25,8 +25,16 @@ function save(){
 }
 
 let category='All', onlyVeg=false, saved=false
-const photo = id=>`<span class="photo" style="--x:${id%4*100/3}%;--y:${Math.floor(id/4)*100/3}%"></span>`
-for(const name of ['All','Tiffins','Meals','Biryani','Starters','Curries','Drinks','Desserts']){
+const imageById = new Map(menu.map(d=>[d.id,d.image]))
+function photo(dishId){
+  const id=imageById.get(dishId)
+  if(!Number.isInteger(id) || id<0 || id>15) return '<span class="photo placeholder"></span>'
+  return `<span class="photo" style="--x:${id%4*100/3}%;--y:${Math.floor(id/4)*100/3}%"></span>`
+}
+const preferred = ['Tiffins','Meals','Biryani','Starters','Curries','Drinks','Desserts']
+const categories = new Set([...preferred,...menu.map(d=>d.category)])
+for(const name of ['All',...categories]){
+  if(name!=='All' && !menu.some(d=>d.category===name)) continue
   const button = document.createElement('button')
   button.innerHTML=(name==='All'?icon('all'):photo(menu.find(d=>d.category===name).id))+name
   button.onclick=()=>{
